@@ -1,0 +1,16 @@
+flowchart TD
+  %%{init: {"flowchart": {"htmlLabels": false}} }%%
+  Start(("Start")):::start --> Init["Init: i = m-1\nj = n-1\nk = m+n-1"]:::proc
+  Init --> CheckJ{j >= 0?}:::dec
+  CheckJ -- No --> End(("End")):::endStyle
+  CheckJ -- Yes --> CheckI{"i >= 0 and\ncustomerData1[i] > customerData2[j]?"}:::dec
+  CheckI -- Yes --> MoveA["customerData1[k] = customerData1[i]\ni -= 1"]:::proc
+  CheckI -- No --> MoveB["customerData1[k] = customerData2[j]\nj -= 1"]:::proc
+  MoveA --> DecK["k -= 1"]:::proc
+  MoveB --> DecK
+  DecK --> CheckJ
+
+  classDef start fill:#0b5cff,stroke:#042a6a,stroke-width:2px,color:#ffffff;
+  classDef proc  fill:#0b5cff,stroke:#042a6a,stroke-width:2px,color:#ffffff;
+  classDef dec   fill:#ff6f00,stroke:#8a3e00,stroke-width:2px,color:#ffffff;
+  classDef endStyle   fill:#0b5cff,stroke:#042a6a,stroke-width:2px,color:#ffffff;
